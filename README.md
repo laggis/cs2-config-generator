@@ -56,8 +56,8 @@
 - **🔄 Real-time Preview**: See changes instantly as you configure settings
 - **💾 Auto-Save**: Your settings are automatically saved locally as you work
 - **🏆 Pro Player Configs**: Pre-configured settings from top CS2 professionals (m0NESY, donk, s1mple, ZywOo, NiKo, sh1ro)
-- **🚀 Launch Options Tab**: Valid CS2 flags with clear explanations and helpers
-- **⚙️ Apply Defaults Buttons**: One-click “Apply Recommended Defaults” (Launch) and “Apply Competitive Defaults” (Competitive)
+- **🚀 Launch Options Tab**: Startup flags with explanations, experimental priority options and helpers
+- **⚙️ Apply Defaults Buttons**: One-click “Reset launch options” (Launch) and “Apply Competitive Defaults” (Competitive)
 - **🧪 Built-in Validation**: Inline warnings for suspicious values and conflicting options
 - **⚠️ Advanced Low-Latency Controls**: Optional r_low_latency and engine low-latency switches with stability warnings
 
@@ -87,7 +87,7 @@
    - Adjust values - they auto-save as you work
    - Use "Capture" buttons for instant key detection
 4. **Apply Defaults (Optional)**:
-   - Launch Options → “Apply Recommended Defaults” for safe, high-performance startup flags
+   - Launch Options → “Reset launch options” for the default startup baseline
    - Competitive Setup → “Apply Competitive Defaults” for conservative, competitive-ready config
 5. **Generate Configs**: Click "Generate" buttons for each section you want to export
 6. **Download Files**: Save the .cfg files (browser may warn - click "Keep" to proceed)
@@ -95,24 +95,20 @@
 
 ## 🚀 Launch Options Overview
 
-The Launch Options tab exposes valid, CS2-safe switches with guidance. Highlights:
+The Launch Options tab builds a Steam startup string with live preview, copy/download and My Config export. Reset launch options restores the baseline (`+exec autoexec.cfg` with no priority overrides).
 
-- `-mainthreadpriority <0|1|2|3>`: Sets CPU main thread priority (2 = High recommended). Replaces deprecated `-high`.
-- Display Mode:
-  - Exclusive Fullscreen: `-fullscreen`
-  - Borderless: `-windowed -noborder` (default)
-- Optional flags:
-  - `-freq <hz>`: Request refresh rate (Windows display settings usually win)
-  - `-nojoy`: Legacy; minimal/no effect in CS2
-  - `-vulkan`: Use Vulkan (Linux/AMD users may benefit)
-  - `-noreflex`: Disable Reflex if troubleshooting latency issues
-  - `-allow_third_party_software`: Permit overlays/OBS and similar tools
-  - `+engine_low_latency_sleep_after_client_tick true`: Low‑latency sleep for uncapped FPS setups
-- Deprecated/Removed examples:
-  - `-novid` (no longer works)
-  - `-high` (use `-mainthreadpriority 2` instead)
+- Startup config: `+exec autoexec.cfg` (optional, filename configurable)
+- Display mode: keep in-game setting, `-fullscreen`, `-windowed`, or `-windowed -noborder`
+- Resolution: optional `-w <width> -h <height>`
+- Startup FPS cap: optional `+fps_max <value>`
+- Developer console: optional `-console`
+- CPU scheduling priority (experimental, Windows): no override (default), `-high`, `-mainthreadpriority 1`, `-mainthreadpriority 2`, or `-high -mainthreadpriority 2` together.
 
-Use the “Apply Recommended Defaults” button for a safe baseline that works for most systems.
+`-high` requests High process priority; `-mainthreadpriority 2` is reported to request higher relative priority for the main thread. The combined preset requests both but is not mandatory, and neither a speedup nor current CS2 support is guaranteed. Valve's full numeric mapping has not been verified. Microsoft defines Windows thread priority constants 0 (normal), 1 (above normal), 2 (highest relative priority) and 15 (time-critical); 3 is not a standard Windows constant. Do not assume these are all accepted CS2 values. The builder does not offer unverified value 3 or time-critical priority.
+
+Restart CS2 after changing flags, check `sys_info` if it reports both priorities, and compare identical benchmark runs with and without overrides. Keep the default if there is no repeatable benefit, or if stutters or audio issues occur.
+
+References: [Microsoft scheduling priorities](https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities), [Microsoft thread priority values](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.threadprioritylevel), [community sys_info report](https://steamcommunity.com/app/730/discussions/0/4356746661275350264/).
 
 ## 🏆 Competitive Defaults
 
